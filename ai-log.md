@@ -42,6 +42,40 @@ Copia este bloque para cada entrada nueva:
 - **Decisión:** ajustado. Quité la descripción archivo por archivo y los consejos genéricos porque se deducen leyendo el código; conservé solo los comandos y las reglas que el agente no puede inferir (archivos protegidos, biblioteca estándar, mensajes exactos, céntimos, prohibición de cambiar tests).
 - **Cómo lo verifiqué:** leí el archivo completo y ejecuté `python -m pytest` (10 passed) y `python reporte.py` (tabla con `pendiente` en días de atraso y multa).
 
+### Entrada 2
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** plan (`devolver` y `calcular_multa` con TDD)
+- **Prompt clave (literal):**
+  > Quiero implementar `devolver` y `calcular_multa` de `prestamos.py` con TDD, una función a la vez. Propón un plan: para cada función, qué tests escribirías (uno por cada regla del docstring, incluidos los casos límite) y en qué orden. No escribas código todavía.
+- **Prompt de crítica (literal):**
+  > Critica el plan antes de aceptarlo: ¿cubre cada regla del docstring y sus casos límite? ¿Empieza por los tests? ¿Propone tocar `catalogo.py` o `reporte.py`, o agregar dependencias? Ajusta lo que falte sin escribir código.
+- **Qué propuso el agente:** para `devolver`, tres tests (éxito, id inexistente, ya devuelto) y luego su implementación; para `calcular_multa`, tests de caso normal, error y tope, y luego `min(dias * 50, 1000)`. Orden: todo RED de una función antes de su GREEN, sin tocar archivos protegidos ni agregar dependencias.
+- **Decisión:** ajustado. Acepté el orden y la cobertura; rechacé cualquier compensación del error de `dias_de_atraso` dentro de `calcular_multa` y añadí un paso previo: ejecutar `python reporte.py` después de `feat: devolver` para comprobar los días de atraso antes de fijar los valores esperados de la multa. Añadí también el caso límite de 20 y 21 días (tope de 1000 céntimos) y la búsqueda de `devolver` por id, no por posición.
+- **Cómo lo verifiqué:** contrasté cada test propuesto con los docstrings de `prestamos.py` y comprobé que el plan no menciona `catalogo.py`, `reporte.py` ni dependencias nuevas.
+
+### Entrada 3
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** RED y GREEN de `devolver`
+- **Prompt clave (literal):**
+  > Escribe en `test_prestamos.py` los tests de `devolver`, uno por cada regla de su docstring, con el mismo estilo que los tests de `prestar`. No modifiques `prestamos.py`.
+- **Prompt de implementación (literal):**
+  > Implementa `devolver` en `prestamos.py` para que pasen los tests. No modifiques los tests.
+- **Qué propuso el agente:** tres tests (guarda la fecha, id inexistente, ya devuelto) y una implementación que recorre la lista, valida y escribe `devuelto`.
+- **Decisión:** ajustado. Añadí un cuarto test para comprobar que la búsqueda es por `id` y no por posición, porque el docstring habla de ids y la lista puede tener huecos. Acepté la implementación porque no toca tests ni archivos protegidos.
+- **Cómo lo verifiqué:** en RED, `python -m pytest` dio 4 failed / 10 passed con `NotImplementedError`, confirmando que los tests prueban lo nuevo; en GREEN dio 14 passed. Ejecuté `python reporte.py`, revisé `git diff -- prestamos.py` y dejé los commits `test: devolver (RED)` y `feat: devolver` separados.
+
+### Entrada 4
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** error detectado en el código provisto (`dias_de_atraso`)
+- **Prompt clave (literal):**
+  > Escribe en `test_prestamos.py` un test de `dias_de_atraso` que demuestre este error: según el docstring, devolver en la fecha límite debe dar 0 y un día después debe dar 1, pero el código devuelve 1 y 2 respectivamente. No modifiques `prestamos.py`.
+- **Qué propuso el agente:** tres tests (en la fecha límite → 0, un día después → 1, una semana después → 7) y corregir `dias_de_atraso` cambiando `<` por `<=` y quitando el `+ 1` del cálculo.
+- **Decisión:** aceptado. Rechacé restar un día dentro de `calcular_multa` o alterar los tests, porque el error está en `dias_de_atraso` y compensarlo en otro lugar rompería el contrato de esa función. No había cambios sin commit en `prestamos.py`, así que no hizo falta `git stash`.
+- **Cómo lo verifiqué:** `python reporte.py` mostraba 1, 2 y 33 días donde el docstring exige 0, 1 y 32; tras el fix, `python -m pytest` dio 17 passed y el reporte mostró 0, 1 y 32. Commits separados: `test: dias_de_atraso (RED)` y `fix: dias_de_atraso`.
+
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:
