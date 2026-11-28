@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from prestamos import devolver, dias_de_atraso, prestar
+from prestamos import calcular_multa, devolver, dias_de_atraso, prestar
 
 HOY = date(2026, 11, 2)
 
@@ -151,3 +151,44 @@ def test_dias_de_atraso_devuelto_un_dia_despues_es_1():
 
 def test_dias_de_atraso_devuelto_una_semana_despues_es_7():
     assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 17)) == 7
+
+
+def test_calcular_multa_sin_devolver_da_error():
+    prestamo_sin_devolver = prestamo(7, "L7", "Ana Quispe")
+    with pytest.raises(ValueError, match="El préstamo 7 no ha sido devuelto"):
+        calcular_multa(prestamo_sin_devolver)
+
+
+def test_calcular_multa_devuelto_en_la_fecha_limite_es_0():
+    prestamo_a_tiempo = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 3))
+    assert calcular_multa(prestamo_a_tiempo) == 0
+
+
+def test_calcular_multa_devuelto_antes_de_la_fecha_limite_es_0():
+    prestamo_adelantado = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 1))
+    assert calcular_multa(prestamo_adelantado) == 0
+
+
+def test_calcular_multa_un_dia_de_atraso_es_50_centimos():
+    prestamo_atrasado = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 4))
+    assert calcular_multa(prestamo_atrasado) == 50
+
+
+def test_calcular_multa_diez_dias_de_atraso_es_500_centimos():
+    prestamo_atrasado = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 13))
+    assert calcular_multa(prestamo_atrasado) == 500
+
+
+def test_calcular_multa_19_dias_de_atraso_es_950_centimos():
+    prestamo_atrasado = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 22))
+    assert calcular_multa(prestamo_atrasado) == 950
+
+
+def test_calcular_multa_20_dias_de_atraso_llega_al_tope_de_1000_centimos():
+    prestamo_atrasado = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 23))
+    assert calcular_multa(prestamo_atrasado) == 1000
+
+
+def test_calcular_multa_21_dias_de_atraso_no_supera_el_tope_de_1000_centimos():
+    prestamo_atrasado = prestamo(1, "L1", "Ana Quispe", devuelto=date(2026, 11, 24))
+    assert calcular_multa(prestamo_atrasado) == 1000
