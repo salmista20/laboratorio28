@@ -76,6 +76,18 @@ Copia este bloque para cada entrada nueva:
 - **Decisión:** aceptado. Rechacé restar un día dentro de `calcular_multa` o alterar los tests, porque el error está en `dias_de_atraso` y compensarlo en otro lugar rompería el contrato de esa función. No había cambios sin commit en `prestamos.py`, así que no hizo falta `git stash`.
 - **Cómo lo verifiqué:** `python reporte.py` mostraba 1, 2 y 33 días donde el docstring exige 0, 1 y 32; tras el fix, `python -m pytest` dio 17 passed y el reporte mostró 0, 1 y 32. Commits separados: `test: dias_de_atraso (RED)` y `fix: dias_de_atraso`.
 
+### Entrada 5
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** RED y GREEN de `calcular_multa`
+- **Prompt clave (literal):**
+  > Escribe en `test_prestamos.py` los tests de `calcular_multa`: el caso normal, los errores y los casos límite que indican su docstring y los de las funciones que usa. Los valores esperados deben salir de los docstrings, no de lo que devuelve el código. No modifiques `prestamos.py`.
+- **Prompt de implementación (literal):**
+  > Implementa `calcular_multa` en `prestamos.py` para que pasen los tests. No modifiques los tests.
+- **Qué propuso el agente:** ocho tests (sin devolver, en fecha límite, antes de la fecha límite, 1, 10, 19, 20 y 21 días) y una implementación que valida `devuelto`, usa `dias_de_atraso` y devuelve `min(dias * 50, 1000)`.
+- **Decisión:** aceptado. Calculé los valores esperados desde los docstrings (50 céntimos por día, tope de 1000) y no desde la salida del código. Mantuve 20 y 21 días para comprobar el tope exacto y que no se supera.
+- **Cómo lo verifiqué:** en RED, 8 failed / 17 passed con `NotImplementedError`; en GREEN, 25 passed. `python reporte.py` mostró S/ 0.00, S/ 0.50 y S/ 10.00 (32 días-topeado). Revisé `git diff` y dejé `test: calcular_multa (RED)` antes de `feat: calcular_multa`.
+
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:
