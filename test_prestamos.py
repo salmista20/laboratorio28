@@ -139,3 +139,15 @@ def test_devolver_prestamo_ya_devuelto_da_error():
     with pytest.raises(ValueError, match="El préstamo 1 ya fue devuelto"):
         devolver(prestamos, 1, date(2026, 11, 10))
     assert prestamos[0]["devuelto"] == fecha_original
+
+
+def test_dias_de_atraso_devuelto_en_la_fecha_limite_es_0():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 10)) == 0
+
+
+def test_dias_de_atraso_devuelto_un_dia_despues_es_1():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 11)) == 1
+
+
+def test_dias_de_atraso_devuelto_una_semana_despues_es_7():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 17)) == 7
