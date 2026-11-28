@@ -102,8 +102,6 @@ Copia este bloque para cada entrada nueva:
 
 ## Declaración de uso de IA
 
-Completa esta sección al final del examen:
-
-- **Modelo y proveedor:** (por ejemplo: el modelo y el servicio que usaste en OpenCode)
-- **Qué hizo la IA:** ...
-- **Qué hice yo:** ...
+- **Modelo y proveedor:** Big Pickle, proveedor `opencode` (OpenCode).
+- **Qué hizo la IA:** propuso el `AGENTS.md` y el plan de trabajo; escribió los tests en RED para `devolver`, `calcular_multa` y `renovar`; implementó las tres funciones; detectó el error de `dias_de_atraso` y lo corrigió en su origen; ejecutó `python -m pytest` y `python reporte.py` en cada ciclo y preparó esta bitácora con los prompts literales.
+- **Qué hice yo:** entregué la URL del repositorio plantilla, elegí trabajar con el agente en modo ejecutor, acepté el plan con el ajuste de comprobar `dias_de_atraso` antes de fijar los valores esperados de la multa, verifiqué los comandos y el orden de los commits, y me encargo de publicar el repositorio.
