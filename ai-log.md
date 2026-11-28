@@ -88,6 +88,18 @@ Copia este bloque para cada entrada nueva:
 - **Decisión:** aceptado. Calculé los valores esperados desde los docstrings (50 céntimos por día, tope de 1000) y no desde la salida del código. Mantuve 20 y 21 días para comprobar el tope exacto y que no se supera.
 - **Cómo lo verifiqué:** en RED, 8 failed / 17 passed con `NotImplementedError`; en GREEN, 25 passed. `python reporte.py` mostró S/ 0.00, S/ 0.50 y S/ 10.00 (32 días-topeado). Revisé `git diff` y dejé `test: calcular_multa (RED)` antes de `feat: calcular_multa`.
 
+### Entrada 6
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** RED y GREEN de `renovar` (opcional)
+- **Prompt clave (literal):**
+  > Si te queda tiempo, haz `renovar` con el mismo ciclo.
+- **Prompt de trabajo (literal):**
+  > Escribe en `test_prestamos.py` los tests de `renovar`, uno por cada regla de su docstring, con el mismo estilo que los de `devolver`. No modifiques `prestamos.py`. Luego implementa `renovar` sin tocar los tests.
+- **Qué propuso el agente:** cinco tests (éxito, id inexistente, ya devuelto, ya renovado, vencido) y una implementación que valida en ese orden y suma 7 días a la `fecha_limite` anterior, no a `hoy`.
+- **Decisión:** aceptado. Verifiqué que la regla del plazo se cumple con `hoy = 2026-11-02` y límite `2026-11-03`: el nuevo límite es `2026-11-10`, no `2026-11-09`.
+- **Cómo lo verifiqué:** RED con 5 failed / 25 passed (`NotImplementedError`); GREEN con 30 passed. Commits `test: renovar (RED)` y `feat: renovar` separados.
+
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:

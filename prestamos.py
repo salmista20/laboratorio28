@@ -129,4 +129,15 @@ def renovar(prestamos, id_prestamo, hoy):
     - La nueva fecha límite es la fecha límite anterior + 7 días (no hoy + 7),
       y renovado pasa a True.
     """
-    raise NotImplementedError("renovar() aún no está implementada")
+    for prestamo in prestamos:
+        if prestamo["id"] == id_prestamo:
+            if prestamo["devuelto"] is not None:
+                raise ValueError(f"El préstamo {id_prestamo} ya fue devuelto")
+            if prestamo["renovado"]:
+                raise ValueError(f"El préstamo {id_prestamo} ya se renovó una vez")
+            if hoy > prestamo["fecha_limite"]:
+                raise ValueError(f"El préstamo {id_prestamo} está vencido y no se puede renovar")
+            prestamo["fecha_limite"] += timedelta(days=7)
+            prestamo["renovado"] = True
+            return prestamo
+    raise ValueError(f"No existe el préstamo {id_prestamo}")
