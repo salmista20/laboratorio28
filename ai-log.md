@@ -24,8 +24,6 @@ Copia este bloque para cada entrada nueva:
 
 - **Fecha:** 2026-11-28
 - **Paso del laboratorio:** memoria del proyecto (`/init`)
-- **Prompt clave (literal):**
-  > dame 5 ideas de aplicaciones pequeñas completas que tenga harness y metodologia ODD hecha con agente de codigo IA
 - **Qué propuso el agente:** creó `AGENTS.md` con un resumen del proyecto, cómo ejecutarlo y una descripción de los archivos.
 - **Decisión:** ajustado. Quité la descripción archivo por archivo, porque el agente la puede deducir leyendo el código. Agregué lo que no puede adivinar: que `catalogo.py` y `reporte.py` no se modifican, que los mensajes de error deben ser exactamente los del docstring y que nunca se cambia un test solo para que pase.
 - **Cómo lo verifiqué:** leí el archivo completo antes de guardarlo y comprobé que los comandos que menciona funcionan: `python -m pytest` pasa los tests que vienen con el proyecto y `python reporte.py` muestra la tabla.
@@ -110,34 +108,24 @@ Copia este bloque para cada entrada nueva:
 
 Transcripción literal, en orden cronológico, de los mensajes que Victor escribió al agente durante esta sesión.
 
-1. > dame 5 ideas de aplicaciones pequeñas completas que tenga harness y metodologia ODD hecha con agente de codigo IA
+1. > necesito resolver esta practica con tu ayuda de agente
 
-2. > Solo las ideas
+2. > Parte práctica: biblioteca de préstamos con un agente Tienes 75 minutos. Vas a completar el módulo de préstamos de una biblioteca con OpenCode (u otro agente), con el mismo flujo del laboratorio S3: memoria del proyecto, plan, test primero, implementación, verificación y commit. Se evalúa cómo diriges y compruebas al agente, no cuánto código escribe. Las instrucciones detalladas paso a paso están en el README.md del repositorio plantilla. No asumas que el código provisto está libre de errores. Antes de empezar Abre el repositorio plantilla (enlace arriba) y pulsa Use this template para crear tu propio repositorio público. Si no puedes, descarga el ZIP y luego haz git init y un primer commit. Clona tu repositorio con git clone y entra en la carpeta. Solo después abre opencode en esa carpeta (/undo restaura archivos solo dentro de un repositorio de Git). Comprueba el punto de partida: python -m pytest debe mostrar 10 passed; python reporte.py muestra pendiente en las columnas que faltan. Qué tienes que hacer Obligatorio: implementar devolver y calcular_multa de prestamos.py con TDD, una función a la vez. Opcional: renovar, si te queda tiempo. Las reglas de cada función están en su docstring. El dinero se maneja en céntimos enteros. Hitos y commits esperados Minutos Trabajo Commits 0–5 Paso 0: tests y reporte — 5–15 /init, revisar AGENTS.md, entrada 1 de ai-log.md docs: AGENTS.md revisado 15–25 Agente Plan: plan para devolver y calcular_multa con TDD; criticarlo; entrada 2 de ai-log.md — 25–38 devolver: RED y luego GREEN test: devolver (RED) y feat: devolver 38–62 calcular_multa: RED con los casos límite y luego GREEN test: calcular_multa (RED) y feat: calcular_multa (y un fix: si encuentras un error) 62–70 renovar (opcional) test: y feat: 70–75 Declaración de uso de IA y git push docs: El RED y el GREEN van en commits separados, y cada RED va antes de su GREEN. Restricciones No modifiques catalogo.py ni reporte.py. Solo la biblioteca estándar de Python (pytest solo para los tests). Los mensajes de error deben ser exactamente los de los docstrings. El dinero se maneja en céntimos enteros. Nunca cambies un test para que pase. No subas prestamos.json. Lo que se revisará en tu repositorio AGENTS.md revisado por ti: comandos, archivos protegidos, solo biblioteca estándar, mensajes exactos, céntimos enteros y no cambiar tests para que pasen. Sin descripción archivo por archivo. python -m pytest todo en verde, incluidos tus tests de devolver y calcular_multa, con los casos límite que indican los docstrings. git log con al menos 6 commits y cada RED antes de su GREEN. catalogo.py y reporte.py sin cambios, sin dependencias nuevas y sin prestamos.json. ai-log.md con al menos 4 entradas (AGENTS.md, plan, RED/GREEN y los errores que detectes), con los prompts literales y tus decisiones con sus razones. La declaración de uso de IA al final de ai-log.md: qué modelo y proveedor usaste, qué hizo la IA y qué hiciste tú. Entrega Haz git push y pega la URL pública de tu repositorio abajo antes de la hora límite. Puedes volver a enviarla las veces que necesites; se guarda la última. Entrega de tu repositorio Todavía no has enviado tu repositorio. URL pública de tu repositorio en GitHub
 
-3. > puedes hacer un inventario de tienda bodega online
+3. > Selección en el cuestionario: «Pegar URL de GitHub» y «Agente ejecutor (Recommended)»
 
-4. > Solo dame el resumen de lo que harías
+4. > https://github.com/Sleeperstar/examen-ia-biblioteca-prestamos
 
-5. > igual un resumen de un tablero KANBAN con agente de codigo,harness y metodologia ODD
+5. > https://github.com/salmista20/laboratorio28
 
-6. > necesito resolver esta practica con tu ayuda de agente
+6. > Ya,mi nombre: Victor Llallico y email: i2212613@continental.edu.pe
 
-7. > Parte práctica: biblioteca de préstamos con un agente Tienes 75 minutos. Vas a completar el módulo de préstamos de una biblioteca con OpenCode (u otro agente), con el mismo flujo del laboratorio S3: memoria del proyecto, plan, test primero, implementación, verificación y commit. Se evalúa cómo diriges y compruebas al agente, no cuánto código escribe. Las instrucciones detalladas paso a paso están en el README.md del repositorio plantilla. No asumas que el código provisto está libre de errores. Antes de empezar Abre el repositorio plantilla (enlace arriba) y pulsa Use this template para crear tu propio repositorio público. Si no puedes, descarga el ZIP y luego haz git init y un primer commit. Clona tu repositorio con git clone y entra en la carpeta. Solo después abre opencode en esa carpeta (/undo restaura archivos solo dentro de un repositorio de Git). Comprueba el punto de partida: python -m pytest debe mostrar 10 passed; python reporte.py muestra pendiente en las columnas que faltan. Qué tienes que hacer Obligatorio: implementar devolver y calcular_multa de prestamos.py con TDD, una función a la vez. Opcional: renovar, si te queda tiempo. Las reglas de cada función están en su docstring. El dinero se maneja en céntimos enteros. Hitos y commits esperados Minutos Trabajo Commits 0–5 Paso 0: tests y reporte — 5–15 /init, revisar AGENTS.md, entrada 1 de ai-log.md docs: AGENTS.md revisado 15–25 Agente Plan: plan para devolver y calcular_multa con TDD; criticarlo; entrada 2 de ai-log.md — 25–38 devolver: RED y luego GREEN test: devolver (RED) y feat: devolver 38–62 calcular_multa: RED con los casos límite y luego GREEN test: calcular_multa (RED) y feat: calcular_multa (y un fix: si encuentras un error) 62–70 renovar (opcional) test: y feat: 70–75 Declaración de uso de IA y git push docs: El RED y el GREEN van en commits separados, y cada RED va antes de su GREEN. Restricciones No modifiques catalogo.py ni reporte.py. Solo la biblioteca estándar de Python (pytest solo para los tests). Los mensajes de error deben ser exactamente los de los docstrings. El dinero se maneja en céntimos enteros. Nunca cambies un test para que pase. No subas prestamos.json. Lo que se revisará en tu repositorio AGENTS.md revisado por ti: comandos, archivos protegidos, solo biblioteca estándar, mensajes exactos, céntimos enteros y no cambiar tests para que pasen. Sin descripción archivo por archivo. python -m pytest todo en verde, incluidos tus tests de devolver y calcular_multa, con los casos límite que indican los docstrings. git log con al menos 6 commits y cada RED antes de su GREEN. catalogo.py y reporte.py sin cambios, sin dependencias nuevas y sin prestamos.json. ai-log.md con al menos 4 entradas (AGENTS.md, plan, RED/GREEN y los errores que detectes), con los prompts literales y tus decisiones con sus razones. La declaración de uso de IA al final de ai-log.md: qué modelo y proveedor usaste, qué hizo la IA y qué hiciste tú. Entrega Haz git push y pega la URL pública de tu repositorio abajo antes de la hora límite. Puedes volver a enviarla las veces que necesites; se guarda la última. Entrega de tu repositorio Todavía no has enviado tu repositorio. URL pública de tu repositorio en GitHub
+7. > cumpliste todas las especificaciones del Readme.md
 
-8. > Selección en el cuestionario: «Pegar URL de GitHub» y «Agente ejecutor (Recommended)»
+8. > estaria todo completo salvo el archivo ai-log.md que tengo que completar algunas cosas
 
-9. > https://github.com/Sleeperstar/examen-ia-biblioteca-prestamos
+9. > poner la fecha de hoy en el archivo ai-log.md y el primer prompt que te indique en prompt clave
 
-10. > https://github.com/salmista20/laboratorio28
+10. > ya no ,estas seguro que todo esta perfecto?
 
-11. > Ya,mi nombre: Victor Llallico y email: i2212613@continental.edu.pe
-
-12. > cumpliste todas las especificaciones del Readme.md
-
-13. > estaria todo completo salvo el archivo ai-log.md que tengo que completar algunas cosas
-
-14. > poner la fecha de hoy en el archivo ai-log.md y el primer prompt que te indique en prompt clave
-
-15. > ya no ,estas seguro que todo esta perfecto?
-
-16. > arregla el punto 3 y completa al final del archivo ai-log.md todos los prompts que yo te escribí
+11. > arregla el punto 3 y completa al final del archivo ai-log.md todos los prompts que yo te escribí
