@@ -30,6 +30,18 @@ Copia este bloque para cada entrada nueva:
 - **Decisión:** ajustado. Quité la descripción archivo por archivo, porque el agente la puede deducir leyendo el código. Agregué lo que no puede adivinar: que `catalogo.py` y `reporte.py` no se modifican, que los mensajes de error deben ser exactamente los del docstring y que nunca se cambia un test solo para que pase.
 - **Cómo lo verifiqué:** leí el archivo completo antes de guardarlo y comprobé que los comandos que menciona funcionan: `python -m pytest` pasa los tests que vienen con el proyecto y `python reporte.py` muestra la tabla.
 
+## Registro de la práctica
+
+### Entrada 1
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** memoria del proyecto (`AGENTS.md`)
+- **Prompt clave (literal):**
+  > Ejecuta `/init` y revisa el `AGENTS.md` que propone (si `/init` no existe en tu versión, escríbelo tú). Debe: incluir los comandos `python -m pytest` y `python reporte.py`; decir que no se tocan `catalogo.py` ni `reporte.py`; permitir solo la biblioteca estándar (pytest solo para los tests); pedir los mensajes de error exactos de los docstrings; decir que el dinero se maneja en céntimos enteros; prohibir cambiar un test solo para que pase. Borra lo que el agente puede deducir leyendo el código: la descripción archivo por archivo y los consejos genéricos.
+- **Qué propuso el agente:** un `AGENTS.md` con los dos comandos, las seis reglas del enunciado y una lista descriptiva de los archivos del proyecto.
+- **Decisión:** ajustado. Quité la descripción archivo por archivo y los consejos genéricos porque se deducen leyendo el código; conservé solo los comandos y las reglas que el agente no puede inferir (archivos protegidos, biblioteca estándar, mensajes exactos, céntimos, prohibición de cambiar tests).
+- **Cómo lo verifiqué:** leí el archivo completo y ejecuté `python -m pytest` (10 passed) y `python reporte.py` (tabla con `pendiente` en días de atraso y multa).
+
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:
